@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Weekly Reset — a simple digital planner to organize your week, build routines, and clear your mind.">
+  <title>The Weekly Reset | Make Room for a Better Week</title>
+  <style>
+    :root {
+      --ink: #292b28;
+      --muted: #70756d;
+      --paper: #fbfaf6;
+      --sage: #dce6d9;
+      --sage-dark: #536b58;
+      --cream: #f1eee5;
+      --line: #e6e3da;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { font-family: Georgia, serif; font-size: 23px; letter-spacing: -.7px; }
+    .navlinks { display:flex; align-items:center; gap:25px; color:var(--muted); font-size:14px; }
+    .button {
+      display:inline-flex; align-items:center; justify-content:center; padding:13px 21px;
+      background:var(--sage-dark); color:white; border-radius:7px; font-weight:650;
+      border:0; cursor:pointer; transition:transform .2s, background .2s;
+    }
+    .button:hover { background:#405744; transform:translateY(-2px); }
+    .button.secondary { background:transparent; color:var(--ink); border:1px solid #bfc9bc; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; padding:78px 0 86px; }
+    .eyebrow { color:var(--sage-dark); text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:750; }
+    h1 { font: 500 clamp(46px, 6vw, 72px)/1.04 Georgia, serif; letter-spacing:-2.5px; margin:17px 0 22px; }
+    .hero p { color:var(--muted); font-size:17px; max-width:470px; margin-bottom:28px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .small-note { color:var(--muted); font-size:12px; margin-top:15px; }
+    .mockup-wrap { background:var(--sage); border-radius:48% 48% 12px 12px; padding:34px 35px 0; min-height:430px; display:flex; align-items:end; justify-content:center; }
+    .planner {
+      background:#fffefa; width:min(310px, 100%); min-height:385px; padding:27px 25px;
+      box-shadow:0 18px 45px #39483a22; transform:rotate(2deg); margin-bottom:-1px;
+    }
+    .planner-kicker { font-size:9px; letter-spacing:2px; color:#73836f; text-transform:uppercase; }
+    .planner h2 { font:29px Georgia,serif; margin:8px 0 3px; }
+    .planner .date { color:#888; font-size:10px; margin-bottom:20px; }
+    .week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin:12px 0 20px; }
+    .day { text-align:center; background:#f0f2eb; padding:7px 0; font-size:9px; border-radius:4px; }
+    .day b { display:block; font-size:11px; color:#526650; }
+    .line { height:1px; background:#e8e6dd; margin:11px 0; }
+    .planner-label { font:16px Georgia,serif; margin:13px 0 7px; }
+    .fake-lines { height:35px; background:repeating-linear-gradient(to bottom, transparent 0 10px, #e8e6dd 11px 12px); }
+    .checks { display:flex; justify-content:space-between; gap:6px; margin-top:12px; }
+    .checks span { width:23px; height:23px; border:1px solid #c9d2c4; border-radius:5px; }
+    section { padding:76px 0; }
+    .section-head { text-align:center; max-width:620px; margin:0 auto 42px; }
+    h2.section-title { font:500 clamp(34px,4vw,46px)/1.15 Georgia,serif; margin:10px 0 12px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .feature { background:var(--white); border:1px solid var(--line); padding:25px; border-radius:10px; }
+    .feature .num { color:var(--sage-dark); font:22px Georgia,serif; }
+    .feature h3 { font:22px Georgia,serif; font-weight:500; margin:13px 0 7px; }
+    .feature p { color:var(--muted); font-size:14px; margin:0; }
+    .product { background:var(--cream); }
+    .product-inner { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+    .preview-card { background:#fffefa; padding:28px; border:1px solid #e7e3d9; box-shadow:0 14px 35px #30352b12; }
+    .preview-card h3 { font:27px Georgia,serif; margin:0 0 4px; }
+    .preview-card p { color:var(--muted); font-size:13px; margin:0 0 20px; }
+    .preview-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .preview-tile { background:#f0f2eb; padding:15px; min-height:105px; }
+    .preview-tile b { display:block; font:16px Georgia,serif; margin-bottom:8px; }
+    .preview-tile span { color:#7b8177; font-size:11px; }
+    .product-copy h2 { font:500 43px/1.12 Georgia,serif; margin:10px 0 15px; }
+    .product-copy p, .product-copy li { color:var(--muted); }
+    .product-copy ul { padding-left:19px; margin:17px 0 24px; }
+    .price { font:34px Georgia,serif; margin:17px 0 5px; }
+    .faq { max-width:760px; margin:auto; }
+    details { border-bottom:1px solid var(--line); padding:18px 0; }
+    summary { cursor:pointer; font-weight:650; list-style:none; }
+    summary::-webkit-details-marker { display:none; }
+    summary:after { content:"+"; float:right; color:var(--sage-dark); font-size:20px; }
+    details[open] summary:after { content:"−"; }
+    details p { color:var(--muted); font-size:14px; max-width:680px; }
+    .cta { text-align:center; background:var(--sage); padding:65px 20px; }
+    .cta h2 { font:500 clamp(34px,4vw,48px)/1.1 Georgia,serif; margin:8px 0 12px; }
+    .cta p { color:#5e6a5d; margin:0 auto 23px; max-width:500px; }
+    footer { padding:25px 0; color:var(--muted); font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .navlinks a:not(.button) { display:none; }
+      .hero, .product-inner { grid-template-columns:1fr; gap:35px; padding:55px 0; }
+      .mockup-wrap { min-height:390px; }
+      .features { grid-template-columns:1fr; }
+      section { padding:58px 0; }
+      .product-inner { padding:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#">The Weekly Reset</a>
+        <div class="navlinks">
+          <a href="#inside">What's inside</a>
+          <a href="#faq">FAQ</a>
+          <a class="button" href="#get-it">Get the planner</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">A little more clarity, every week</div>
+        <h1>Make room for a better week.</h1>
+        <p>A simple, undated planner to help you organize your days, keep track of habits, and get the thoughts out of your head and onto the page.</p>
+        <div class="hero-actions">
+          <a class="button" href="#get-it">Get the planner — $5.99</a>
+          <a class="button secondary" href="#inside">Take a look inside</a>
+        </div>
+        <div class="small-note">Instant digital product · Undated · Print or use digitally</div>
+      </div>
+      <div class="mockup-wrap" aria-label="Illustration of a weekly planner page">
+        <div class="planner">
+          <div class="planner-kicker">A fresh start, any day</div>
+          <h2>The Weekly Reset</h2>
+          <div class="date">WEEK OF __________________</div>
+          <div class="line"></div>
+          <div class="planner-label">This week's focus</div>
+          <div class="fake-lines"></div>
+          <div class="planner-label">The week ahead</div>
+          <div class="week-grid">
+            <div class="day">M<b>01</b></div><div class="day">T<b>02</b></div><div class="day">W<b>03</b></div><div class="day">T<b>04</b></div><div class="day">F<b>05</b></div><div class="day">S<b>06</b></div><div class="day">S<b>07</b></div>
+          </div>
+          <div class="planner-label">Small things to remember</div>
+          <div class="fake-lines"></div>
+          <div class="planner-label">Habits I'm building</div>
+          <div class="checks"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="inside">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Less stress, more structure</div>
+          <h2 class="section-title">A place for everything on your mind.</h2>
+          <p>Keep the important things together without making planning feel like another chore.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><div class="num">01</div><h3>Plan your week</h3><p>Set a weekly focus, map out your schedule, and keep your priorities visible.</p></article>
+          <article class="feature"><div class="num">02</div><h3>Build steady habits</h3><p>Use a simple tracker to check in on the routines you want to keep up with.</p></article>
+          <article class="feature"><div class="num">03</div><h3>Clear your head</h3><p>Make room for notes, errands, meals, reflections, and all the little reminders.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product" id="get-it">
+      <div class="wrap product-inner">
+        <div class="preview-card">
+          <h3>Your week, all in one place.</h3>
+          <p>A peek at the clean, simple pages included.</p>
+          <div class="preview-row">
+            <div class="preview-tile"><b>Weekly overview</b><span>Priorities · Schedule · Focus</span></div>
+            <div class="preview-tile"><b>Daily pages</b><span>Tasks · Notes · Top goals</span></div>
+            <div class="preview-tile"><b>Habit tracker</b><span>Small steps · Consistency</span></div>
+            <div class="preview-tile"><b>Brain dump</b><span>Get it out of your head</span></div>
+          </div>
+        </div>
+        <div class="product-copy">
+          <div class="eyebrow">The digital planner</div>
+          <h2>Start fresh, one page at a time.</h2>
+          <p>The Weekly Reset is an undated PDF planner made for simple, flexible planning. Use it on a tablet or print the pages you need.</p>
+          <ul>
+            <li>Weekly overview and seven daily planning pages</li>
+            <li>Habit tracker and meal/errand planner</li>
+            <li>Brain dump and weekly reflection pages</li>
+            <li>Undated, so you can start whenever you want</li>
+          </ul>
+          <div class="price">$5.99</div>
+          <p class="small-note">One-time purchase. Digital download; no physical item is shipped.</p>
+          <a class="button" href="mailto:YOUR-STORE-EMAIL@example.com?subject=The%20Weekly%20Reset%20Planner">Ask how to get the planner</a>
+          <p class="small-note">Store setup needed: replace this button's email link with your approved checkout or product link before publishing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Good to know</div>
+          <h2 class="section-title">A few quick answers.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Is this a physical planner?</summary><p>No. It's a digital PDF. You can print the pages yourself or use them with a compatible PDF note-taking app.</p></details>
+          <details><summary>Is it dated?</summary><p>No. The planner is undated, so you can start any week and reuse the planning layout.</p></details>
+          <details><summary>Will I receive anything in the mail?</summary><p>No physical product is shipped. After checkout is set up, buyers should receive a digital download.</p></details>
+          <details><summary>Can I get a refund?</summary><p>Add your final refund policy here before publishing. Make sure it matches the rules of the marketplace or checkout service you use.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div class="eyebrow">Your next week starts here</div>
+      <h2>Clear your mind. Find your rhythm.</h2>
+      <p>Give your plans a place to land and make the week feel a little more manageable.</p>
+      <a class="button" href="#get-it">Explore The Weekly Reset</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> The Weekly Reset</span>
+      <span>Plan simply. Start again whenever you need.</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
